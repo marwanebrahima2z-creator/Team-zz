@@ -1,8 +1,102 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Team ZZ</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team ZZ Tournament Platform</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background-color: #121212; color: #fff; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: #1f1f1f; padding: 15px; text-align: center; border-bottom: 2px solid #ff5722; }
+        nav { display: flex; justify-content: space-around; background: #292929; padding: 10px; }
+        nav button { background: none; border: none; color: #aaa; font-weight: bold; cursor: pointer; padding: 10px; }
+        nav button.active { color: #ff5722; border-bottom: 2px solid #ff5722; }
+        main { flex: 1; padding: 20px; }
+        .section { display: none; }
+        .section.active { display: block; }
+        .card { background: #1e1e1e; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+        h2 { margin-bottom: 10px; color: #ff5722; }
+        input, select, button { width: 100%; padding: 10px; margin: 5px 0; border-radius: 5px; border: 1px solid #444; background: #333; color: #fff; }
+        button { background: #ff5722; border: none; font-weight: bold; cursor: pointer; }
+        .promo-code { display: flex; justify-content: space-between; align-items: center; background: #333; padding: 10px; margin: 5px 0; border-radius: 5px; }
+        .copy-btn { width: auto; background: #555; cursor: pointer; }
+    </style>
 </head>
 <body>
-<h1>Team ZZ Tournament</h1>
+
+<header>
+    <h1>TEAM ZZ ARENA</h1>
+</header>
+
+<nav>
+    <button class="active" onclick="showSection('register')">Register</button>
+    <button onclick="showSection('schedule')">Schedule</button>
+    <button onclick="showSection('redeem')">Redeem Codes</button>
+    <button onclick="showSection('admin')">Admin</button>
+</nav>
+
+<main>
+    <!-- Register Section -->
+    <section id="register" class="section active">
+        <div class="card">
+            <h2>Team Registration</h2>
+            <input type="text" placeholder="Team Name" id="teamName">
+            <input type="text" placeholder="Leader Name & ID">
+            <input type="text" placeholder="Player 2 Name">
+            <input type="text" placeholder="Player 3 Name">
+            <input type="text" placeholder="Player 4 Name">
+            <select>
+                <option value="ff">Free Fire</option>
+                <option value="bgmi">BGMI</option>
+                <option value="val">Valorant</option>
+            </select>
+            <button onclick="alert('Registration Request Sent!')">Register Team</button>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="section">
+        <div class="card">
+            <h2>Match Schedule</h2>
+            <p><strong>Today - 07:00 PM:</strong> Team A vs Team B</p>
+            <p><strong>Today - 09:00 PM:</strong> Team C vs Team D</p>
+        </div>
+    </section>
+
+    <!-- Redeem Section -->
+    <section id="redeem" class="section">
+        <div class="card">
+            <h2>Daily Redeem Codes</h2>
+            <div class="promo-code">
+                <span>CODE: ZZVIP2026</span>
+                <button class="copy-btn" onclick="navigator.clipboard.writeText('ZZVIP2026'); alert('Copied!');">Copy</button>
+            </div>
+            <div class="promo-code">
+                <span>CODE: BOOYAH99</span>
+                <button class="copy-btn" onclick="navigator.clipboard.writeText('BOOYAH99'); alert('Copied!');">Copy</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin" class="section">
+        <div class="card">
+            <h2>Admin Panel</h2>
+            <input type="text" placeholder="Update Tournament Date/Time">
+            <input type="text" placeholder="Add New Redeem Code">
+            <button onclick="alert('Settings Updated!')">Save Changes</button>
+        </div>
+    </section>
+</main>
+
+<script>
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.target.classList.add('active');
+    }
+</script>
+
 </body>
 </html>
