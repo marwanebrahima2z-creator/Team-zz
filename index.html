@@ -88,7 +88,7 @@
         </div>
     </section>
 </main>
-<script>
+    <script>
     function showSection(id) {
         if (id === 'admin') {
             const password = prompt("Enter Admin Password:");
@@ -98,6 +98,8 @@
             }
         }
         document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
     }
 </script>
 
