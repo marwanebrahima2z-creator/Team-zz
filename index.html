@@ -3,103 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team ZZ Tournament Platform</title>
+    <title>TEAM ZZ ARENA</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-        body { background-color: #121212; color: #fff; display: flex; flex-direction: column; min-height: 100vh; }
-        header { background-color: #1f1f1f; padding: 15px; text-align: center; border-bottom: 2px solid #ff5722; }
-        nav { display: flex; justify-content: space-around; background: #292929; padding: 10px; }
-        nav button { background: none; border: none; color: #aaa; font-weight: bold; cursor: pointer; padding: 10px; }
-        nav button.active { color: #ff5722; border-bottom: 2px solid #ff5722; }
-        main { flex: 1; padding: 20px; }
+        body { background-color: #121212; color: #fff; display: flex; justify-content: center; min-height: 100vh; padding: 20px; }
+        .app-container { width: 100%; max-width: 400px; display: flex; flex-direction: column; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #333; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #ff5500; }
+        .admin-icon { background: none; border: none; cursor: pointer; font-size: 1.5rem; color: #fff; }
+        nav { display: flex; justify-content: space-around; margin: 20px 0; background: #1f1f1f; padding: 10px; border-radius: 8px; }
+        nav button { background: none; border: none; color: #888; font-size: 0.9rem; cursor: pointer; padding: 5px 10px; }
+        nav button.active { color: #fff; border-bottom: 2px solid #ff5500; }
         .section { display: none; }
         .section.active { display: block; }
-        .card { background: #1e1e1e; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
-        h2 { margin-bottom: 10px; color: #ff5722; }
-        input, select, button { width: 100%; padding: 10px; margin: 5px 0; border-radius: 5px; border: 1px solid #444; background: #333; color: #fff; }
-        button { background: #ff5722; border: none; font-weight: bold; cursor: pointer; }
-        .promo-code { display: flex; justify-content: space-between; align-items: center; background: #333; padding: 10px; margin: 5px 0; border-radius: 5px; }
-        .copy-btn { width: auto; background: #555; cursor: pointer; }
+        .card { background: #1f1f1f; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; background: #2a2a2a; border: 1px solid #444; color: #fff; border-radius: 5px; }
+        button.submit { width: 100%; padding: 12px; background: #ff5500; border: none; color: #fff; font-weight: bold; border-radius: 5px; cursor: pointer; }
+        .match-card { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .reward-card { display: flex; align-items: center; gap: 15px; }
+        .reward-icon { width: 50px; height: 50px; background: #333; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>TEAM ZZ ARENA</h1>
-</header>
+<div class="app-container">
+    <header>
+        <div class="logo">TEAM ZZ</div>
+        <button class="admin-icon" onclick="openAdmin()" title="Admin Login">👤</button>
+    </header>
 
-<nav>
-    <button class="active" onclick="showSection('register')">Register</button>
-    <button onclick="showSection('schedule')">Schedule</button>
-    <button onclick="showSection('redeem')">Redeem Codes</button>
-    <button onclick="showSection('admin')">Admin</button>
-</nav>
+    <nav>
+        <button onclick="showSection('register', this)" class="active">Register</button>
+        <button onclick="showSection('schedule', this)">Schedule</button>
+        <button onclick="showSection('redeem', this)">Redeem Codes</button>
+    </nav>
 
-<main>
     <!-- Register Section -->
-    <section id="register" class="section active">
+    <div id="register" class="section active">
+        <h2>TEAM REGISTRATION</h2>
         <div class="card">
-            <h2>Team Registration</h2>
-            <input type="text" placeholder="Team Name" id="teamName">
+            <input type="text" placeholder="Team Name">
             <input type="text" placeholder="Leader Name & ID">
             <input type="text" placeholder="Player 2 Name">
             <input type="text" placeholder="Player 3 Name">
-            <input type="text" placeholder="Player 4 Name">
             <select>
-                <option value="ff">Free Fire</option>
-                <option value="bgmi">BGMI</option>
-                <option value="val">Valorant</option>
+                <option>Valorant</option>
+                <option>Free Fire</option>
+                <option>Wild Rift</option>
             </select>
-            <button onclick="alert('Registration Request Sent!')">Register Team</button>
+            <button class="submit">REGISTER TEAM</button>
         </div>
-    </section>
+    </div>
 
     <!-- Schedule Section -->
-    <section id="schedule" class="section">
-        <div class="card">
-            <h2>Match Schedule</h2>
-            <p><strong>Today - 07:00 PM:</strong> Team A vs Team B</p>
-            <p><strong>Today - 09:00 PM:</strong> Team C vs Team D</p>
-        </div>
-    </section>
-
-    <!-- Redeem Section -->
-    <section id="redeem" class="section">
-        <div class="card">
-            <h2>Daily Redeem Codes</h2>
-            <div class="promo-code">
-                <span>CODE: ZZVIP2026</span>
-                <button class="copy-btn" onclick="navigator.clipboard.writeText('ZZVIP2026'); alert('Copied!');">Copy</button>
+    <div id="schedule" class="section">
+        <h2>MATCH SCHEDULE</h2>
+        <div class="card match-card">
+            <div>
+                <h3>Fnatic vs NAVI</h3>
+                <p>24:18 | Active</p>
             </div>
-            <div class="promo-code">
-                <span>CODE: BOOYAH99</span>
-                <button class="copy-btn" onclick="navigator.clipboard.writeText('BOOYAH99'); alert('Copied!');">Copy</button>
+            <div style="color: #ff5500; font-weight: bold;">LIVE</div>
+        </div>
+        <div class="card match-card">
+            <div>
+                <h3>KRÜ vs LOUD</h3>
+                <p>20:00 UTC | Upcoming</p>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Admin Section -->
-    <section id="admin" class="section">
+    <!-- Redeem Codes Section -->
+    <div id="redeem" class="section">
+        <h2>REDEEM CODES</h2>
         <div class="card">
-            <h2>Admin Panel</h2>
-            <input type="text" placeholder="Update Tournament Date/Time">
-            <input type="text" placeholder="Add New Redeem Code">
-            <button onclick="alert('Settings Updated!')">Save Changes</button>
+            <input type="text" placeholder="Enter Promo Code" value="ESPORT2024">
+            <button class="submit">REDEEM NOW</button>
         </div>
-    </section>
-</main>
-    <script>
-    function showSection(id) {
-        if (id === 'admin') {
-            const password = prompt("Enter Admin Password:");
-            if (password !== "Marwan12") {
-                alert("Invalid Password!");
-                return;
-            }
-        }
+        <h3>REWARD CARDS</h3>
+        <div class="card reward-card">
+            <div class="reward-icon">🔥</div>
+            <div>
+                <h4>Vandal Skin: Oni</h4>
+                <p style="color: #ff5500;">Legendary</p>
+                <small>Available</small>
+            </div>
+        </div>
+        <div class="card reward-card">
+            <div class="reward-icon">⚡</div>
+            <div>
+                <h4>Phantom Skin: Glitchpop</h4>
+                <p style="color: #ff5500;">Legendary</p>
+                <small>Available</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Section (Hidden by default) -->
+    <div id="admin" class="section">
+        <h2>ADMIN PANEL</h2>
+        <div class="card">
+            <p>Coming Soon</p>
+            <p>Manage matches and redeem codes.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showSection(id, element) {
         document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
         document.getElementById(id).classList.add('active');
+        if (element) {
+            element.classList.add('active');
+        }
+    }
+
+    function openAdmin() {
+        const password = prompt("Enter Admin Password:");
+        if (password === "Marwan12") {
+            showSection('admin');
+        } else {
+            alert("Invalid Password!");
+        }
     }
 </script>
 
