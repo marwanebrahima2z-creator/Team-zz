@@ -1,266 +1,430 @@
+Team ZZ Website
+Save the code below as a file named index.html, upload it to a GitHub repository, then turn on GitHub Pages in Settings to get your link.
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ESP-ARENA</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: #0f1115; color: #ffffff; display: flex; justify-content: center; min-height: 100vh; padding: 20px; }
-        .app-container { width: 100%; max-width: 420px; background-color: #161920; border-radius: 24px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #2d323e; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
-
-        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #282d38; background-color: #161920; }
-        .menu-icon { font-size: 1.5rem; color: #ff5500; cursor: pointer; }
-        .logo { font-size: 1.5rem; font-weight: 800; color: #ff5500; letter-spacing: 2px; text-transform: uppercase; }
-        .settings-icon { font-size: 1.3rem; color: #8a94a6; cursor: pointer; }
-
-        nav { display: flex; justify-content: space-around; padding: 16px; background-color: #1c2028; border-bottom: 1px solid #282d38; }
-        nav button { background: none; border: none; color: #8a94a6; font-size: 0.95rem; font-weight: 600; cursor: pointer; padding: 8px 16px; border-radius: 12px; transition: all 0.2s ease; }
-        nav button.active { color: #ffffff; background-color: #ff5500; box-shadow: 0 4px 15px rgba(255,85,0,0.35); }
-
-        .content { padding: 24px; flex-grow: 1; overflow-y: auto; }
-        .section { display: none; }
-        .section.active { display: block; }
-
-        h2 { font-size: 1.2rem; color: #ff5500; margin-bottom: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
-        h3 { font-size: 1.1rem; color: #ffffff; margin-bottom: 15px; font-weight: 600; text-transform: uppercase; }
-
-        .card { background-color: #1e222b; padding: 20px; border-radius: 16px; margin-bottom: 20px; border: 1px solid #2d323e; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-        
-        /* Form Styling */
-        .form-group { margin-bottom: 18px; }
-        .form-group label { display: block; color: #8a94a6; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; text-transform: uppercase; }
-        input[type="text"], select { width: 100%; padding: 14px; background-color: #14161b; border: 1px solid #2d323e; color: #ffffff; border-radius: 12px; font-size: 1rem; outline: none; transition: border-color 0.2s; }
-        input[type="text"]:focus, select:focus { border-color: #ff5500; }
-        
-        .checkbox-group { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; color: #8a94a6; font-size: 0.9rem; }
-        .checkbox-group input { width: 18px; height: 18px; accent-color: #ff5500; cursor: pointer; }
-
-        button.submit { width: 100%; padding: 16px; background: linear-gradient(135deg, #ff5500, #ff7700); border: none; color: #ffffff; font-weight: 700; border-radius: 12px; cursor: pointer; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 20px rgba(255,85,0,0.35); transition: transform 0.1s; }
-        button.submit:active { transform: scale(0.98); }
-
-        /* Match Schedule Styling */
-        .match-card { background-color: #1e222b; border-radius: 16px; padding: 18px; margin-bottom: 16px; border: 1px solid #2d323e; }
-        .match-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .status { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .status.live { background-color: rgba(255,59,48,0.2); color: #ff3b30; border: 1px solid rgba(255,59,48,0.4); }
-        .status.upcoming { background-color: rgba(255,149,0,0.2); color: #ff9500; border: 1px solid rgba(255,149,0,0.4); }
-        
-        .match-teams { display: flex; justify-content: space-between; align-items: center; text-align: center; }
-        .team { flex: 1; }
-        .team-logo { font-size: 2.2rem; margin-bottom: 6px; }
-        .team-name { font-weight: 700; font-size: 1rem; color: #ffffff; }
-        .score { font-size: 1.6rem; font-weight: 800; color: #ff5500; padding: 0 15px; }
-        .time-info { text-align: center; font-size: 0.8rem; color: #8a94a6; margin-top: 10px; padding-top: 10px; border-top: 1px solid #282d38; }
-
-        .bracket-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
-        .bracket-box { background-color: #14161b; padding: 12px; border-radius: 12px; border: 1px solid #222731; text-align: center; font-size: 0.85rem; color: #8a94a6; }
-        .bracket-box span { color: #ffffff; font-weight: 600; display: block; margin-top: 4px; font-size: 0.95rem; }
-
-        /* Redeem Section Styling */
-        .promo-container { display: flex; gap: 10px; margin-bottom: 25px; }
-        .promo-container input { flex-grow: 1; }
-        .promo-container button { width: auto; padding: 0 24px; white-space: nowrap; }
-
-        .reward-card { display: flex; align-items: center; background-color: #1e222b; padding: 16px; border-radius: 16px; margin-bottom: 14px; border: 1px solid #2d323e; }
-        .reward-img { width: 65px; height: 65px; background-color: #14161b; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin-right: 18px; border: 1px solid #282d38; }
-        .reward-info h4 { color: #ffffff; font-size: 1.05rem; margin-bottom: 4px; }
-        .reward-info p { color: #ff5500; font-weight: 600; margin-bottom: 4px; }
-        .reward-info span { font-size: 0.8rem; color: #00e676; font-weight: 600; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEAM ZZ - Free Fire Guild</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+:root{--gold:#ffc20e;--gold2:#ffd54a;--dark:#121212;--line:#4a3a0a}
+body{background:#050505;color:#fff;min-height:100vh;background-image:radial-gradient(circle at 20% 0%,#3a2a00 0,transparent 40%),radial-gradient(circle at 100% 100%,#2a1f00 0,transparent 40%),repeating-linear-gradient(115deg,transparent 0 40px,rgba(255,194,14,.04) 40px 42px)}
+#loader{position:fixed;inset:0;background:radial-gradient(circle at center,#3a2a00,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:200;transition:opacity .6s}
+#loader img{width:170px;height:170px;border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 40px var(--gold);background:#fff;object-fit:cover;animation:pulse 1.5s infinite}
+.fallback{width:170px;height:170px;border-radius:50%;border:4px solid var(--gold);background:#fff;color:#000;font-size:60px;font-weight:900;font-style:italic;display:none;align-items:center;justify-content:center;box-shadow:0 0 40px var(--gold)}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#loader h1{font-size:54px;font-style:italic;margin-top:18px;text-shadow:0 0 20px var(--gold)}
+#loader h1 span{color:var(--gold)}
+#loader p{color:var(--gold2);font-style:italic;margin:6px 0 22px}
+.bar{width:280px;height:12px;background:#222;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,#ff9d00,#ffd54a)}
+#pct{margin-top:10px;color:#ccc;font-size:14px}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(0,0,0,.92);border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:20;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img,.brand .mini{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:#fff;object-fit:cover}
+.brand .mini{display:none;align-items:center;justify-content:center;color:#000;font-weight:900;font-style:italic}
+.brand b{font-size:22px;font-style:italic}
+.brand b span{color:var(--gold)}
+.top-right{display:flex;align-items:center;gap:10px}
+.coins{background:var(--dark);border:1px solid var(--gold);border-radius:20px;padding:6px 14px;font-size:14px;color:var(--gold)}
+button{cursor:pointer;border:none;font-weight:bold;font-size:15px}
+.btn{background:linear-gradient(#ffd54a,#e69a00);color:#000;padding:12px 24px;border-radius:10px;box-shadow:0 0 14px rgba(255,194,14,.4)}
+.btn:hover{filter:brightness(1.12)}
+.btn-line{background:transparent;color:var(--gold);border:2px solid var(--gold);padding:8px 16px;border-radius:10px}
+.btn-line:hover{background:var(--gold);color:#000}
+.profile{width:42px;height:42px;border-radius:50%;background:#1c1c1c;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:rgba(0,0,0,.6)}
+nav button{background:var(--dark);color:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:10px;white-space:nowrap}
+nav button.active{background:var(--gold);color:#000;box-shadow:0 0 12px var(--gold)}
+main{max-width:900px;margin:auto;padding:16px}
+.page{display:none;animation:fade .4s}
+.page.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.hero{text-align:center;padding:34px 10px;background:radial-gradient(circle at top,#4a3500,#0a0a0a 70%);border:1px solid var(--gold);border-radius:18px;box-shadow:0 0 30px rgba(255,194,14,.15)}
+.hero img{width:130px;height:130px;border-radius:50%;border:3px solid var(--gold);background:#fff;object-fit:cover}
+.hero .big{font-size:56px;font-style:italic;font-weight:900;margin-top:8px}
+.hero .big span{color:var(--gold)}
+.hero p{color:var(--gold2);font-style:italic;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.card{background:var(--dark);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.card small{color:#aaa;display:block}
+.card b{font-size:22px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--dark);border:1px solid var(--gold);border-radius:12px;padding:20px 6px;text-align:center;cursor:pointer;color:#fff;font-size:15px}
+.tile:hover{background:#2a2000;box-shadow:0 0 14px rgba(255,194,14,.35)}
+h2{color:var(--gold);margin-bottom:14px;font-style:italic}
+input,select{width:100%;padding:13px;margin-bottom:10px;background:#0e0e0e;border:1px solid var(--line);border-radius:10px;color:#fff;font-size:15px}
+input:focus{outline:none;border-color:var(--gold)}
+.panel{background:rgba(20,20,20,.9);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.item{display:flex;justify-content:space-between;align-items:center;background:var(--dark);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;gap:8px}
+.ready{background:#1a8f2e;padding:4px 12px;border-radius:12px;font-size:13px}
+.code{font-family:monospace;color:var(--gold);letter-spacing:1px;font-size:16px}
+.msg{margin-top:10px;color:#7dff9b}
+.err{color:#ff7d7d}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;z-index:100}
+.modal.show{display:flex}
+.box{background:#111;border:2px solid var(--gold);border-radius:16px;padding:22px;width:92%;max-width:380px;box-shadow:0 0 30px rgba(255,194,14,.3)}
+.coinbtn{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#ffe27a,#d99a00);color:#000;font-size:40px;border:5px solid #fff3b0;box-shadow:0 0 35px var(--gold);display:block;margin:14px auto}
+.coinbtn:active{transform:scale(.92)}
+.center{text-align:center}
+.small{font-size:12px;color:#888;margin-top:6px}
+footer{text-align:center;color:#666;padding:24px;font-size:12px}
+@media(max-width:600px){.hero .big{font-size:38px}.grid{grid-template-columns:repeat(2,1fr)}.brand b{font-size:18px}}
+</style>
 </head>
 <body>
 
-<div class="app-container">
-    <header>
-        <div class="menu-icon">☰</div>
-        <div class="logo">ESP-ARENA</div>
-        <div class="settings-icon">⚙️</div>
-    </header>
-
-    <nav>
-        <button onclick="showSection('register', this)" class="active">Register</button>
-        <button onclick="showSection('schedule', this)">Schedule</button>
-        <button onclick="showSection('redeem', this)">Redeem</button>
-    </nav>
-
-    <div class="content">
-        <!-- Team Registration Section -->
-        <div id="register" class="section active">
-            <h2>TEAM REGISTRATION</h2>
-            <div class="card">
-                <div class="form-group">
-                    <label>TEAM NAME</label>
-                    <input type="text" id="reg-team" placeholder="NEON VANGUARD">
-                </div>
-                <div class="form-group">
-                    <label>SQUAD MEMBERS</label>
-                    <input type="text" placeholder="Player Name & ID" style="margin-bottom: 10px;">
-                    <input type="text" placeholder="Player Name & ID">
-                </div>
-                <div class="form-group">
-                    <label>GAME SELECTION</label>
-                    <select id="reg-game">
-                        <option value="Valorant">Valorant</option>
-                        <option value="Wild Rift">Wild Rift</option>
-                        <option value="BGMI">BGMI</option>
-                        <option value="CS2">CS2</option>
-                    </select>
-                </div>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="reg-confirm">
-                    <label for="reg-confirm">Confirmation to your squad and register registerteam.</label>
-                </div>
-                <button class="submit" onclick="registerTeam()">REGISTER TEAM</button>
-            </div>
-        </div>
-
-        <!-- Match Schedule Section -->
-        <div id="schedule" class="section">
-            <h2>MATCH SCHEDULE</h2>
-            
-            <!-- Live Match Card -->
-            <div class="match-card">
-                <div class="match-header">
-                    <span style="font-weight: 600; font-size: 0.9rem;">ACTIVE</span>
-                    <span class="status live">● LIVE</span>
-                </div>
-                <div class="match-teams">
-                    <div class="team">
-                        <div class="team-logo">🔥</div>
-                        <div class="team-name">Fnatic</div>
-                    </div>
-                    <div class="score">2 - 1</div>
-                    <div class="team">
-                        <div class="team-logo">⚡</div>
-                        <div class="team-name">NAVI</div>
-                    </div>
-                </div>
-                <div class="time-info">
-                    24:18
-                </div>
-            </div>
-
-            <!-- Upcoming Match Card -->
-            <div class="match-card">
-                <div class="match-header">
-                    <span style="font-weight: 600; font-size: 0.9rem;">UPCOMING</span>
-                    <span class="status upcoming">● LIVE</span>
-                </div>
-                <div class="match-teams">
-                    <div class="team">
-                        <div class="team-logo">👑</div>
-                        <div class="team-name">KRÜ</div>
-                    </div>
-                    <div class="score">0 - 0</div>
-                    <div class="team">
-                        <div class="team-logo">🟢</div>
-                        <div class="team-name">LOUD</div>
-                    </div>
-                </div>
-                <div class="time-info">
-                    20:00 UTC
-                </div>
-            </div>
-
-            <!-- Tournament Bracket -->
-            <h3>TOURNAMENT BRACKET</h3>
-            <div class="card">
-                <div style="display: flex; justify-content: space-between; font-weight: 700; color: #8a94a6; font-size: 0.8rem; letter-spacing: 1px;">
-                    <span>QUARTERFINALS</span>
-                    <span>SEMIFINALS</span>
-                </div>
-                <div class="bracket-container">
-                    <div class="bracket-box">
-                        QUARTERFINALS
-                        <span>● Fnatic 2 - 1 NAVI</span>
-                    </div>
-                    <div class="bracket-box">
-                        SEMIFINALS
-                        <span>[Pending]</span>
-                    </div>
-                    <div class="bracket-box">
-                        SEMIFINALS
-                        <span>[Pending]</span>
-                    </div>
-                    <div class="bracket-box">
-                        FINALS
-                        <span>[Pending]</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Redeem Codes Section -->
-        <div id="redeem" class="section">
-            <h2>REDEEM CODES</h2>
-            <p style="color: #8a94a6; font-size: 0.85rem; margin-bottom: 15px;">REDEEM YOUR EXCLUSIVE REWARDS</p>
-            
-            <div class="promo-container">
-                <input type="text" id="promo-input" placeholder="ENTER PROMO CODE" value="ESPORT2024">
-                <button class="submit" onclick="redeemCode()">REDEEM NOW</button>
-            </div>
-
-            <h3>REWARD CARDS</h3>
-            
-            <div class="reward-card">
-                <div class="reward-img">🔥</div>
-                <div class="reward-info">
-                    <h4>Vandal Skin: Oni</h4>
-                    <p>Legendary</p>
-                    <span>Available</span>
-                </div>
-            </div>
-
-            <div class="reward-card">
-                <div class="reward-img">⚡</div>
-                <div class="reward-info">
-                    <h4>Phantom Skin: Glitchpop</h4>
-                    <p>Legendary</p>
-                    <span>Available</span>
-                </div>
-            </div>
-
-            <div class="reward-card">
-                <div class="reward-img">💎</div>
-                <div class="reward-info">
-                    <h4>500 Radianite Points</h4>
-                    <p>Legendary</p>
-                    <span>Available</span>
-                </div>
-            </div>
-        </div>
-    </div>
+<div id="loader">
+<img src="logo.png" alt="Team ZZ" onerror="this.style.display='none';document.getElementById('lf').style.display='flex'">
+<div class="fallback" id="lf">ZZ</div>
+<h1>TEAM <span>ZZ</span></h1>
+<p>Together We Rise...</p>
+<div class="bar"><div id="fill"></div></div>
+<div id="pct">Loading... 0%</div>
 </div>
 
+<header>
+<div class="brand">
+<img src="logo.png" alt="ZZ" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="mini">ZZ</div>
+<b>TEAM <span>ZZ</span></b>
+</div>
+<div class="top-right">
+<div class="coins">🪙 <span id="coinCount">0</span></div>
+<button class="btn-line" id="loginBtn">Login</button>
+<div class="profile" id="profileBtn" title="Admin">👤</div>
+</div>
+</header>
+
+<nav id="nav">
+<button data-p="home" class="active">Home</button>
+<button data-p="register">Register</button>
+<button data-p="link">Link</button>
+<button data-p="tournament">Tournament</button>
+<button data-p="rewards">Rewards</button>
+<button data-p="free">Free Rewards</button>
+<button data-p="ready">Readying Board</button>
+</nav>
+
+<main>
+
+<section class="page show" id="home">
+<div class="hero">
+<img src="logo.png" alt="" onerror="this.style.display='none'">
+<div class="big">TEAM <span>ZZ</span></div>
+<p>Together We Rise...</p>
+</div>
+<div class="stats">
+<div class="card"><small>Members</small><b>45/50</b></div>
+<div class="card"><small>Guild Level</small><b>Lv. 7</b></div>
+<div class="card"><small>Region</small><b>Global</b></div>
+</div>
+<div class="grid">
+<div class="tile" data-go="register">📝 Register</div>
+<div class="tile" data-go="link">🔗 Link</div>
+<div class="tile" data-go="tournament">🏆 Tournament</div>
+<div class="tile" data-go="rewards">🎁 Rewards</div>
+<div class="tile" data-go="free">💎 Free Rewards</div>
+<div class="tile" data-go="ready">🎯 Readying Board</div>
+</div>
+<div class="panel" style="margin-top:14px">
+<b style="color:var(--gold)">Next Tournament</b><br>Dec 25, 2026 • 07:00 PM IST
+<br><br><button class="btn" data-go="tournament">Join Now ➜</button>
+</div>
+</section>
+
+<section class="page" id="register">
+<h2>Join TEAM ZZ</h2>
+<div class="panel">
+<input id="rName" placeholder="Player Name">
+<input id="rId" placeholder="Free Fire ID" inputmode="numeric">
+<input id="rPhone" placeholder="Contact Number" inputmode="tel">
+<input id="rLoc" placeholder="Location">
+<button class="btn" id="rBtn">Register Now ➜</button>
+<div id="rMsg" class="msg"></div>
+</div>
+</section>
+
+<section class="page" id="link">
+<h2>Team Link</h2>
+<div class="panel">
+<p style="margin-bottom:10px">Share your team link and let others join TEAM ZZ</p>
+<div class="row"><input id="teamLink" readonly></div>
+<button class="btn" id="copyLink">Copy / Share Link</button>
+<div id="lMsg" class="msg"></div>
+</div>
+</section>
+
+<section class="page" id="tournament">
+<h2>TEAM ZZ Tournament</h2>
+<div class="panel center">
+<div style="font-size:60px">🏆</div>
+<p style="color:var(--gold2);font-style:italic">Play • Compete • Win</p>
+</div>
+<div class="stats">
+<div class="card"><small>Date</small><b style="font-size:16px">Dec 25, 2026</b></div>
+<div class="card"><small>Time</small><b style="font-size:16px">07:00 PM IST</b></div>
+<div class="card"><small>Mode</small><b style="font-size:16px">Squad</b></div>
+</div>
+<div class="panel">
+<h2 style="font-size:18px">Register Your Team</h2>
+<input id="tTeam" placeholder="Team Name">
+<input id="tCap" placeholder="Captain Name">
+<input id="tMem" placeholder="Team Members (4 names, comma separated)">
+<select id="tSlot"><option>Preferred Slot: 07:00 PM</option><option>Preferred Slot: 08:00 PM</option><option>Preferred Slot: 09:00 PM</option></select>
+<button class="btn" id="tBtn">Register Team ➜</button>
+<div id="tMsg" class="msg"></div>
+</div>
+</section>
+
+<section class="page" id="rewards">
+<h2>Rewards</h2>
+<div class="panel center">
+<p>Win &amp; claim amazing rewards!</p>
+<button class="coinbtn" id="coinTap">🪙</button>
+<p class="small">Tap the coin to collect coins</p>
+</div>
+<div class="item"><span>💎 Diamond Rewards</span><span class="code">Coming soon</span></div>
+<div class="item"><span>🪙 Gold Coins</span><span class="code" id="coinShow">0</span></div>
+<div class="item"><span>🏆 Tournament Rewards</span><span class="code">Top 3 teams</span></div>
+</section>
+
+<section class="page" id="free">
+<h2>Free Rewards</h2>
+<div class="panel">
+<p style="margin-bottom:10px">Enter a redeem code given by the admin</p>
+<input id="codeIn" placeholder="Enter Redeem Code">
+<button class="btn" id="codeBtn">Redeem ➜</button>
+<div id="cMsg" class="msg"></div>
+</div>
+<h2 style="font-size:18px">Available Codes</h2>
+<div id="codeList"></div>
+</section>
+
+<section class="page" id="ready">
+<h2>Readying Board</h2>
+<div class="panel">
+<p style="margin-bottom:10px">Be ready for the next match!</p>
+<div id="readyList"></div>
+<p class="center" style="color:var(--gold);margin-top:10px">Players Ready: <b id="readyCount">0</b> / 50</p>
+<button class="btn" id="imReady" style="margin-top:10px">I'm Ready ✔</button>
+</div>
+</section>
+
+<section class="page" id="admin">
+<h2>Admin Panel</h2>
+<div class="panel">
+<h2 style="font-size:18px">Manage Redeem Codes</h2>
+<input id="aCode" placeholder="New code (example: ZZ2026)">
+<input id="aCoins" placeholder="Coins this code gives" inputmode="numeric">
+<button class="btn" id="aAdd">Add Code</button>
+<div id="aMsg" class="msg"></div>
+</div>
+<div id="aList"></div>
+<div class="panel" style="margin-top:14px">
+<h2 style="font-size:18px">Registered Teams</h2>
+<div id="teamList"></div>
+</div>
+<div class="panel">
+<h2 style="font-size:18px">Registered Players</h2>
+<div id="playerList"></div>
+</div>
+<button class="btn-line" id="aLogout">Lock Admin</button>
+</section>
+
+</main>
+
+<div class="modal" id="loginModal"><div class="box">
+<h2>Login</h2>
+<input id="lUser" placeholder="Your Name">
+<button class="btn" id="lGo">Login</button>
+ <button class="btn-line" id="lCancel">Cancel</button>
+</div></div>
+
+<div class="modal" id="adminModal"><div class="box">
+<h2>Admin Login</h2>
+<input id="aPass" type="password" placeholder="Enter admin password">
+<button class="btn" id="aGo">Unlock</button>
+ <button class="btn-line" id="aCancel">Cancel</button>
+<div id="aErr" class="msg err"></div>
+</div></div>
+
+<footer>TEAM ZZ • Play • Grow • Win</footer>
+
 <script>
-    function showSection(id, element) {
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-        document.getElementById(id).classList.add('active');
-        if (element) {
-            element.classList.add('active');
-        }
-    }
+const $=s=>document.querySelector(s);
+const ADMIN_PASS='maravan12';
+let adminOn=false;
+const store={
+ get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
+ set(k,v){localStorage.setItem(k,JSON.stringify(v))}
+};
+let coins=store.get('zz_coins',0);
+let codes=store.get('zz_codes',[{code:'ZZ2026',coins:100}]);
+let used=store.get('zz_used',[]);
+let ready=store.get('zz_ready',['ZZ-LEGEND','ZZ-ALPHA','ZZ-SHADOW','ZZ-KING','ZZ-VENOM']);
+let teams=store.get('zz_teams',[]);
+let players=store.get('zz_players',[]);
 
-    function registerTeam() {
-        const teamName = document.getElementById('reg-team').value;
-        if (teamName.trim() !== "") {
-            alert('Registration request sent for ' + teamName + '!');
-        } else {
-            alert('Please enter a team name to register.');
-        }
-    }
+// sounds (made in the browser, no files needed)
+let ac;
+function beep(freq,dur,type){
+ try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type||'sine';o.frequency.value=freq;
+  g.gain.setValueAtTime(.15,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);
+  o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+dur);
+ }catch(e){}
+}
+const click=()=>beep(500,.08,'square');
+const win=()=>{beep(660,.12);setTimeout(()=>beep(880,.12),110);setTimeout(()=>beep(1320,.2),220)};
+const bad=()=>beep(180,.25,'sawtooth');
+document.addEventListener('click',e=>{if(e.target.closest('button,.tile'))click()});
 
-    function redeemCode() {
-        const code = document.getElementById('promo-input').value;
-        if (code.trim() !== "") {
-            alert('Redeeming code: ' + code);
-        } else {
-            alert('Please enter a promo code.');
-        }
-    }
+// loading screen
+let p=0;
+const iv=setInterval(()=>{
+ p+=Math.random()*9+3;
+ if(p>=100){p=100;clearInterval(iv);setTimeout(()=>{$('#loader').style.opacity=0;setTimeout(()=>$('#loader').style.display='none',600)},300)}
+ $('#fill').style.width=p+'%';
+ $('#pct').textContent='Loading... '+Math.floor(p)+'%';
+},160);
+
+// pages
+function go(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
+ $('#'+id).classList.add('show');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===id));
+ window.scrollTo(0,0);
+ if(id==='admin')renderAdmin();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+function showCoins(){
+ $('#coinCount').textContent=coins.toLocaleString();
+ $('#coinShow').textContent=coins.toLocaleString();
+ store.set('zz_coins',coins);
+}
+showCoins();
+
+// login
+const savedUser=store.get('zz_user','');
+if(savedUser)$('#loginBtn').textContent='👤 '+savedUser;
+$('#loginBtn').onclick=()=>$('#loginModal').classList.add('show');
+$('#lCancel').onclick=()=>$('#loginModal').classList.remove('show');
+$('#lGo').onclick=()=>{
+ const n=$('#lUser').value.trim();
+ if(!n)return;
+ store.set('zz_user',n);
+ $('#loginBtn').textContent='👤 '+n;
+ $('#loginModal').classList.remove('show');
+ win();
+};
+
+// admin
+$('#profileBtn').onclick=()=>{
+ if(adminOn){go('admin');return}
+ $('#aPass').value='';$('#aErr').textContent='';
+ $('#adminModal').classList.add('show');
+};
+$('#aCancel').onclick=()=>$('#adminModal').classList.remove('show');
+$('#aGo').onclick=()=>{
+ if($('#aPass').value===ADMIN_PASS){
+  adminOn=true;
+  $('#adminModal').classList.remove('show');
+  win();go('admin');
+ }else{
+  $('#aErr').textContent='Wrong password';bad();
+ }
+};
+$('#aLogout').onclick=()=>{adminOn=false;go('home')};
+
+function renderAdmin(){
+ $('#aList').innerHTML=codes.map((c,i)=>
+  `<div class="item"><span class="code">${c.code}</span><span>${c.coins} coins</span><button class="btn-line" onclick="delCode(${i})">Delete</button></div>`).join('')||'<p class="small">No codes yet</p>';
+ $('#teamList').innerHTML=teams.map(t=>`<div class="item"><span>${esc(t.team)}</span><span>${esc(t.cap)}</span></div>`).join('')||'<p class="small">No teams yet</p>';
+ $('#playerList').innerHTML=players.map(t=>`<div class="item"><span>${esc(t.name)}</span><span>${esc(t.id)}</span></div>`).join('')||'<p class="small">No players yet</p>';
+}
+window.delCode=i=>{codes.splice(i,1);store.set('zz_codes',codes);renderAdmin();renderCodes()};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+$('#aAdd').onclick=()=>{
+ const c=$('#aCode').value.trim().toUpperCase(),n=parseInt($('#aCoins').value)||0;
+ if(!c||n<=0){$('#aMsg').textContent='Enter a code and coins';bad();return}
+ codes.push({code:c,coins:n});
+ store.set('zz_codes',codes);
+ $('#aCode').value='';$('#aCoins').value='';
+ $('#aMsg').textContent='Code added';win();
+ renderAdmin();renderCodes();
+};
+
+// redeem
+function renderCodes(){
+ $('#codeList').innerHTML=codes.map(c=>{
+  const u=used.includes(c.code);
+  return `<div class="item"><span class="code">${'•'.repeat(c.code.length)}</span><span>${c.coins} coins</span><span>${u?'✅ Used':'Available'}</span></div>`}).join('')||'<p class="small">No codes right now</p>';
+}
+renderCodes();
+$('#codeBtn').onclick=()=>{
+ const v=$('#codeIn').value.trim().toUpperCase();
+ const c=codes.find(x=>x.code===v);
+ if(!c){$('#cMsg').textContent='Invalid code';$('#cMsg').className='msg err';bad();return}
+ if(used.includes(v)){$('#cMsg').textContent='Code already used';$('#cMsg').className='msg err';bad();return}
+ used.push(v);store.set('zz_used',used);
+ coins+=c.coins;showCoins();renderCodes();
+ $('#cMsg').textContent='You got '+c.coins+' coins!';$('#cMsg').className='msg';
+ $('#codeIn').value='';win();
+};
+
+// coin tap
+$('#coinTap').onclick=()=>{coins+=1;showCoins();beep(900,.07)};
+
+// register player
+$('#rBtn').onclick=()=>{
+ const name=$('#rName').value.trim(),id=$('#rId').value.trim();
+ if(!name||!id){$('#rMsg').textContent='Enter name and Free Fire ID';$('#rMsg').className='msg err';bad();return}
+ players.push({name,id,phone:$('#rPhone').value,loc:$('#rLoc').value});
+ store.set('zz_players',players);
+ $('#rMsg').textContent='Welcome to TEAM ZZ, '+name+'!';$('#rMsg').className='msg';
+ ['#rName','#rId','#rPhone','#rLoc'].forEach(s=>$(s).value='');
+ win();
+};
+
+// register team
+$('#tBtn').onclick=()=>{
+ const team=$('#tTeam').value.trim(),cap=$('#tCap').value.trim();
+ if(!team||!cap){$('#tMsg').textContent='Enter team name and captain';$('#tMsg').className='msg err';bad();return}
+ teams.push({team,cap,mem:$('#tMem').value,slot:$('#tSlot').value});
+ store.set('zz_teams',teams);
+ $('#tMsg').textContent='Team registered!';$('#tMsg').className='msg';
+ ['#tTeam','#tCap','#tMem'].forEach(s=>$(s).value='');
+ win();
+};
+
+// link
+$('#teamLink').value=location.href.split('#')[0];
+$('#copyLink').onclick=async()=>{
+ const u=$('#teamLink').value;
+ try{
+  if(navigator.share){await navigator.share({title:'TEAM ZZ',url:u})}
+  else{await navigator.clipboard.writeText(u);$('#lMsg').textContent='Link copied!'}
+ }catch(e){}
+};
+
+// readying board
+function renderReady(){
+ $('#readyList').innerHTML=ready.map(n=>`<div class="item"><span>${esc(n)}</span><span class="ready">✔ Ready</span></div>`).join('');
+ $('#readyCount').textContent=ready.length;
+}
+renderReady();
+$('#imReady').onclick=()=>{
+ const n=store.get('zz_user','')||'Player';
+ if(!ready.includes(n)){ready.push(n);store.set('zz_ready',ready);renderReady();win()}
+};
 </script>
-
 </body>
 </html>
